@@ -1,0 +1,36 @@
+[project]
+name = "rl-throughput"
+version = "0.1.0"
+description = "Cross-framework throughput benchmark for reinforcement learning environment vectorization"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "LonelyGuy-SE1", email = "brawlers.assemble@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.5",
+    "gymnasium[atari,accept-rom-license,box2d,mujoco]==1.3.0",
+    "stable-baselines3==2.9.2",
+    "envpool==1.2.8",
+    "torch==2.15.0",
+    "jax[cuda12]==0.11.2",
+    "brax==0.14.2",
+    "pufferlib==3.0.0",
+]
+
+[project.optional-dependencies]
+cloud = ["modal>=1.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rl-throughput = "rl_throughput.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
