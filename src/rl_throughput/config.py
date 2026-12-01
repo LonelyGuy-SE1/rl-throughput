@@ -7,9 +7,22 @@ ENV_PRESETS = {
     "bipedal": "BipedalWalker-v3",
     "cartpole": "CartPole-v1",
     "pendulum": "Pendulum-v1",
+    "stock-trading": "finance/Stocks-v0",
+    "portfolio": "finance/TradingEnv-v0",
 }
 
 GPU_NATIVE_ENVS = frozenset({"Humanoid-v4"})
+
+ENVPOOL_ENVS = frozenset(
+    {
+        "ALE/MontezumaRevenge-v5",
+        "ALE/Breakout-v5",
+        "Humanoid-v4",
+        "BipedalWalker-v3",
+        "CartPole-v1",
+        "Pendulum-v1",
+    }
+)
 
 SCALING_ENV = "Humanoid-v4"
 SCALING_BACKENDS = ("envpool-batch", "pufferlib-multiproc", "brax-jax")

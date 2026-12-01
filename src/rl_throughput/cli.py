@@ -30,6 +30,8 @@ DISTRIBUTIONS = (
     "torch",
     "jax",
     "brax",
+    "gym-anytrading",
+    "gym-trading-env",
 )
 
 

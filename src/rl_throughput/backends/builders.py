@@ -1,6 +1,6 @@
 import os
 
-from ..config import GPU_NATIVE_ENVS
+from ..config import ENVPOOL_ENVS, GPU_NATIVE_ENVS
 from ..envs import envpool_name, gym_creator, puffer_creator
 from .registry import Backend
 
@@ -81,6 +81,6 @@ BACKENDS = (
     Backend("sb3-subproc", "stable-baselines3", sb3_subproc),
     Backend("pufferlib-serial", "pufferlib", puffer_serial),
     Backend("pufferlib-multiproc", "pufferlib", puffer_multiproc),
-    Backend("envpool-batch", "envpool", envpool_batch),
+    Backend("envpool-batch", "envpool", envpool_batch, environments=ENVPOOL_ENVS),
     Backend("brax-jax", "brax", brax_vmap, environments=GPU_NATIVE_ENVS),
 )

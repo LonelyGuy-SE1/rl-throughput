@@ -3,7 +3,16 @@ from pathlib import Path
 
 import modal
 
-ENVS = ("montezuma", "breakout", "humanoid", "bipedal", "cartpole", "pendulum")
+ENVS = (
+    "montezuma",
+    "breakout",
+    "humanoid",
+    "bipedal",
+    "cartpole",
+    "pendulum",
+    "stock-trading",
+    "portfolio",
+)
 SCALING_COUNTS = (32, 128, 512, 2048)
 
 app = modal.App("rl-throughput")
@@ -30,6 +39,9 @@ image = (
         "torch==2.15.0",
         "jax[cuda12]==0.11.2",
         "brax==0.14.2",
+        "pandas",
+        "gym-anytrading==2.0.0",
+        "gym-trading-env==0.3.5",
     )
     .run_commands(
         "pip install 'autorom[accept-rom-license]' && AutoROM --accept-license --quiet",

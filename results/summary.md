@@ -15,92 +15,116 @@
 | torch | 2.15.0 |
 | jax | 0.11.2 |
 | brax | 0.14.2 |
+| gym-anytrading | 2.0.0 |
+| gym-trading-env | 0.3.5 |
 
 ## ALE/MontezumaRevenge-v5
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 14,413 | 253 | 1.00x |
-| envpool-batch | envpool | 13,330 | 379 | 0.92x |
-| gymnasium-async | gymnasium | 8,848 | 96 | 0.61x |
-| sb3-subproc | stable-baselines3 | 6,931 | 100 | 0.48x |
-| sb3-dummy | stable-baselines3 | 1,543 | 23 | 0.11x |
-| pufferlib-serial | pufferlib | 1,537 | 8 | 0.11x |
-| gymnasium-sync | gymnasium | 1,488 | 17 | 0.10x |
+| pufferlib-multiproc | pufferlib | 14,618 | 415 | 1.00x |
+| envpool-batch | envpool | 13,117 | 435 | 0.90x |
+| gymnasium-async | gymnasium | 8,914 | 121 | 0.61x |
+| sb3-subproc | stable-baselines3 | 6,779 | 48 | 0.46x |
+| pufferlib-serial | pufferlib | 1,561 | 13 | 0.11x |
+| gymnasium-sync | gymnasium | 1,520 | 16 | 0.10x |
+| sb3-dummy | stable-baselines3 | 1,511 | 16 | 0.10x |
 
 ## ALE/Breakout-v5
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 19,035 | 29 | 1.00x |
-| envpool-batch | envpool | 16,985 | 52 | 0.89x |
-| gymnasium-async | gymnasium | 9,849 | 515 | 0.52x |
-| sb3-subproc | stable-baselines3 | 7,961 | 96 | 0.42x |
-| pufferlib-serial | pufferlib | 1,689 | 10 | 0.09x |
-| sb3-dummy | stable-baselines3 | 1,626 | 20 | 0.09x |
-| gymnasium-sync | gymnasium | 1,623 | 16 | 0.09x |
+| pufferlib-multiproc | pufferlib | 18,927 | 122 | 1.00x |
+| envpool-batch | envpool | 17,060 | 15 | 0.90x |
+| gymnasium-async | gymnasium | 10,067 | 67 | 0.53x |
+| sb3-subproc | stable-baselines3 | 7,793 | 142 | 0.41x |
+| pufferlib-serial | pufferlib | 1,674 | 6 | 0.09x |
+| gymnasium-sync | gymnasium | 1,617 | 2 | 0.09x |
+| sb3-dummy | stable-baselines3 | 1,586 | 35 | 0.08x |
 
 ## Humanoid-v4
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| envpool-batch | envpool | 13,922 | 2,022 | 1.00x |
-| pufferlib-multiproc | pufferlib | 11,609 | 88 | 0.83x |
-| gymnasium-async | gymnasium | 9,720 | 95 | 0.70x |
-| sb3-subproc | stable-baselines3 | 9,110 | 90 | 0.65x |
-| brax-jax | brax | 4,125 | 13 | 0.30x |
-| pufferlib-serial | pufferlib | 1,560 | 16 | 0.11x |
-| gymnasium-sync | gymnasium | 1,512 | 10 | 0.11x |
-| sb3-dummy | stable-baselines3 | 1,473 | 12 | 0.11x |
+| envpool-batch | envpool | 16,659 | 116 | 1.00x |
+| pufferlib-multiproc | pufferlib | 11,771 | 181 | 0.71x |
+| gymnasium-async | gymnasium | 10,975 | 105 | 0.66x |
+| sb3-subproc | stable-baselines3 | 10,010 | 123 | 0.60x |
+| brax-jax | brax | 4,126 | 1 | 0.25x |
+| pufferlib-serial | pufferlib | 1,583 | 14 | 0.10x |
+| gymnasium-sync | gymnasium | 1,570 | 5 | 0.09x |
+| sb3-dummy | stable-baselines3 | 1,540 | 8 | 0.09x |
 
 ## BipedalWalker-v3
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| envpool-batch | envpool | 52,244 | 313 | 1.00x |
-| pufferlib-multiproc | pufferlib | 22,721 | 239 | 0.43x |
-| gymnasium-async | gymnasium | 12,796 | 90 | 0.24x |
-| sb3-subproc | stable-baselines3 | 11,303 | 55 | 0.22x |
-| sb3-dummy | stable-baselines3 | 3,667 | 34 | 0.07x |
-| gymnasium-sync | gymnasium | 3,602 | 70 | 0.07x |
-| pufferlib-serial | pufferlib | 3,536 | 96 | 0.07x |
+| envpool-batch | envpool | 52,036 | 201 | 1.00x |
+| pufferlib-multiproc | pufferlib | 22,653 | 185 | 0.44x |
+| gymnasium-async | gymnasium | 12,709 | 112 | 0.24x |
+| sb3-subproc | stable-baselines3 | 11,158 | 72 | 0.21x |
+| pufferlib-serial | pufferlib | 3,652 | 28 | 0.07x |
+| gymnasium-sync | gymnasium | 3,623 | 27 | 0.07x |
+| sb3-dummy | stable-baselines3 | 3,510 | 49 | 0.07x |
 
 ## CartPole-v1
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 633,466 | 2,203 | 1.00x |
-| envpool-batch | envpool | 130,398 | 739 | 0.21x |
-| pufferlib-serial | pufferlib | 82,686 | 136 | 0.13x |
-| gymnasium-sync | gymnasium | 80,166 | 331 | 0.13x |
-| sb3-dummy | stable-baselines3 | 65,960 | 186 | 0.10x |
-| gymnasium-async | gymnasium | 28,079 | 107 | 0.04x |
-| sb3-subproc | stable-baselines3 | 19,398 | 86 | 0.03x |
+| pufferlib-multiproc | pufferlib | 624,358 | 10,959 | 1.00x |
+| envpool-batch | envpool | 159,780 | 2,809 | 0.26x |
+| pufferlib-serial | pufferlib | 77,756 | 423 | 0.12x |
+| gymnasium-sync | gymnasium | 75,243 | 132 | 0.12x |
+| sb3-dummy | stable-baselines3 | 55,346 | 123 | 0.09x |
+| gymnasium-async | gymnasium | 24,506 | 111 | 0.04x |
+| sb3-subproc | stable-baselines3 | 11,056 | 5,506 | 0.02x |
 
 ## Pendulum-v1
 
 | backend | family | steps/s | std | relative |
 | --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 441,845 | 7,652 | 1.00x |
-| envpool-batch | envpool | 175,402 | 6,267 | 0.40x |
-| pufferlib-serial | pufferlib | 42,849 | 46 | 0.10x |
-| gymnasium-sync | gymnasium | 41,842 | 688 | 0.09x |
-| sb3-dummy | stable-baselines3 | 39,533 | 72 | 0.09x |
-| gymnasium-async | gymnasium | 21,454 | 609 | 0.05x |
-| sb3-subproc | stable-baselines3 | 17,045 | 736 | 0.04x |
+| pufferlib-multiproc | pufferlib | 386,452 | 50,189 | 1.00x |
+| envpool-batch | envpool | 152,417 | 26,549 | 0.39x |
+| pufferlib-serial | pufferlib | 40,065 | 264 | 0.10x |
+| gymnasium-sync | gymnasium | 39,684 | 177 | 0.10x |
+| sb3-dummy | stable-baselines3 | 34,871 | 50 | 0.09x |
+| gymnasium-async | gymnasium | 19,713 | 179 | 0.05x |
+| sb3-subproc | stable-baselines3 | 16,030 | 264 | 0.04x |
+
+## finance/Stocks-v0
+
+| backend | family | steps/s | std | relative |
+| --- | --- | --- | --- | --- |
+| pufferlib-serial | pufferlib | 113,368 | 529 | 1.00x |
+| sb3-dummy | stable-baselines3 | 101,539 | 1,317 | 0.90x |
+| gymnasium-sync | gymnasium | 95,843 | 28 | 0.85x |
+| pufferlib-multiproc | pufferlib | 83,221 | 601 | 0.73x |
+| gymnasium-async | gymnasium | 21,592 | 382 | 0.19x |
+| sb3-subproc | stable-baselines3 | 17,935 | 72 | 0.16x |
+
+## finance/TradingEnv-v0
+
+| backend | family | steps/s | std | relative |
+| --- | --- | --- | --- | --- |
+| pufferlib-multiproc | pufferlib | 24,907 | 102 | 1.00x |
+| pufferlib-serial | pufferlib | 18,423 | 208 | 0.74x |
+| gymnasium-sync | gymnasium | 14,543 | 66 | 0.58x |
+| sb3-dummy | stable-baselines3 | 13,756 | 116 | 0.55x |
+| sb3-subproc | stable-baselines3 | 12,558 | 542 | 0.50x |
+| gymnasium-async | gymnasium | 11,187 | 41 | 0.45x |
 
 ## Relative throughput
 
-| backend | ALE/MontezumaRevenge-v5 | ALE/Breakout-v5 | Humanoid-v4 | BipedalWalker-v3 | CartPole-v1 | Pendulum-v1 |
-| --- | --- | --- | --- | --- | --- | --- |
-| brax-jax | n/a | n/a | 0.30x | n/a | n/a | n/a |
-| envpool-batch | 0.92x | 0.89x | 1.00x | 1.00x | 0.21x | 0.40x |
-| gymnasium-async | 0.61x | 0.52x | 0.70x | 0.24x | 0.04x | 0.05x |
-| gymnasium-sync | 0.10x | 0.09x | 0.11x | 0.07x | 0.13x | 0.09x |
-| pufferlib-multiproc | 1.00x | 1.00x | 0.83x | 0.43x | 1.00x | 1.00x |
-| pufferlib-serial | 0.11x | 0.09x | 0.11x | 0.07x | 0.13x | 0.10x |
-| sb3-dummy | 0.11x | 0.09x | 0.11x | 0.07x | 0.10x | 0.09x |
-| sb3-subproc | 0.48x | 0.42x | 0.65x | 0.22x | 0.03x | 0.04x |
+| backend | ALE/MontezumaRevenge-v5 | ALE/Breakout-v5 | Humanoid-v4 | BipedalWalker-v3 | CartPole-v1 | Pendulum-v1 | finance/Stocks-v0 | finance/TradingEnv-v0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| brax-jax | n/a | n/a | 0.25x | n/a | n/a | n/a | n/a | n/a |
+| envpool-batch | 0.90x | 0.90x | 1.00x | 1.00x | 0.26x | 0.39x | n/a | n/a |
+| gymnasium-async | 0.61x | 0.53x | 0.66x | 0.24x | 0.04x | 0.05x | 0.19x | 0.45x |
+| gymnasium-sync | 0.10x | 0.09x | 0.09x | 0.07x | 0.12x | 0.10x | 0.85x | 0.58x |
+| pufferlib-multiproc | 1.00x | 1.00x | 0.71x | 0.44x | 1.00x | 1.00x | 0.73x | 1.00x |
+| pufferlib-serial | 0.11x | 0.09x | 0.10x | 0.07x | 0.12x | 0.10x | 1.00x | 0.74x |
+| sb3-dummy | 0.10x | 0.08x | 0.09x | 0.07x | 0.09x | 0.09x | 0.90x | 0.55x |
+| sb3-subproc | 0.46x | 0.41x | 0.60x | 0.21x | 0.02x | 0.04x | 0.16x | 0.50x |
 
 Best in each column is 1.00x.
 
@@ -108,8 +132,8 @@ Best in each column is 1.00x.
 
 | backend | 32 | 128 | 512 | 2048 |
 | --- | --- | --- | --- | --- |
-| brax-jax | 4,072 | 15,307 | 55,374 | 117,881 |
-| envpool-batch | 17,380 | 32,023 | 38,436 | 41,001 |
-| pufferlib-multiproc | 11,954 | 18,502 | 21,183 | 22,758 |
+| brax-jax | 4,137 | 14,849 | 55,769 | 121,854 |
+| envpool-batch | 17,467 | 32,030 | 52,171 | 53,749 |
+| pufferlib-multiproc | 12,089 | 18,678 | 32,810 | 31,415 |
 
 Environment steps per second at increasing parallelism.

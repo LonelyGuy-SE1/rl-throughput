@@ -2,15 +2,17 @@
 
 A cross-framework throughput index for reinforcement learning environment vectorization.
 
-Eight backends from five projects, six environments, measured on the same rented GPU container with the same dependency set. The question is not "which is fastest" but "which is fastest at what".
+Eight backends from five projects, eight environments, measured on the same rented GPU container with the same dependency set. The question is not "which is fastest" but "which is fastest at what".
+
+Full per-environment tables live in [`results/summary.md`](results/summary.md). The write-up is in [`docs/blog/2026-12-01-rl-throughput.md`](docs/blog/2026-12-01-rl-throughput.md).
 
 ## Headline
 
-At 32 parallel environments, PufferLib's multiprocessing backend leads on Atari and on cheap control tasks, and EnvPool leads on MuJoCo and Box2D. That ranking does not survive a change in batch size.
+There is no single winner, and the ranking does not follow one rule.
 
-Scaling Humanoid from 32 to 2048 environments reverses it completely. Brax, the GPU-native backend, starts last at 4,072 steps/s and finishes first at 117,881 steps/s, 2.9x ahead of EnvPool and 5.2x ahead of PufferLib.
+At 32 parallel environments, PufferLib's multiprocessing backend leads on Atari and on cheap control tasks, EnvPool leads on MuJoCo and Box2D, and on a stock trading environment a single process beats every parallel backend in the matrix.
 
-There is no single winner. The ordering is a function of per-step cost and of how much parallelism you can feed the hardware.
+Scaling Humanoid from 32 to 2048 environments reverses the GPU result completely. Brax starts last at 4,137 steps/s and finishes first at 121,854 steps/s, 2.3x ahead of EnvPool.
 
 ## Method
 
@@ -29,100 +31,42 @@ All backends run inside one container with one resolved dependency set, so no ba
 | torch | 2.15.0 |
 | jax | 0.11.2 |
 | brax | 0.14.2 |
+| gym-anytrading | 2.0.0 |
+| gym-trading-env | 0.3.5 |
 
 Gymnasium is held at 1.3.0 rather than 1.4.0 because PufferLib 3.0.0 requires `gymnasium<=0.29.1` and EnvPool's chain resolves below 1.4. PufferLib is installed with `--no-deps` so it runs against current NumPy instead of downgrading the whole stack, which is the only way to compare it fairly against the others.
 
 ## Results at 32 environments
 
-Steps per second, mean of three 3s windows.
+Steps per second, mean of three 3s windows, relative to the fastest backend in each column.
 
-### ALE/MontezumaRevenge-v5
+| backend | Montezuma | Breakout | Humanoid | Bipedal | CartPole | Pendulum | Stocks | TradingEnv |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pufferlib-multiproc | **1.00x** | **1.00x** | 0.71x | 0.44x | **1.00x** | **1.00x** | 0.73x | **1.00x** |
+| envpool-batch | 0.90x | 0.90x | **1.00x** | **1.00x** | 0.26x | 0.39x | n/a | n/a |
+| gymnasium-async | 0.61x | 0.53x | 0.66x | 0.24x | 0.04x | 0.05x | 0.19x | 0.45x |
+| sb3-subproc | 0.46x | 0.41x | 0.60x | 0.21x | 0.02x | 0.04x | 0.16x | 0.50x |
+| pufferlib-serial | 0.11x | 0.09x | 0.10x | 0.07x | 0.12x | 0.10x | **1.00x** | 0.74x |
+| sb3-dummy | 0.10x | 0.08x | 0.09x | 0.07x | 0.09x | 0.09x | 0.90x | 0.55x |
+| gymnasium-sync | 0.10x | 0.09x | 0.09x | 0.07x | 0.12x | 0.10x | 0.85x | 0.58x |
+| brax-jax | n/a | n/a | 0.25x | n/a | n/a | n/a | n/a | n/a |
 
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 14,413 | 253 | 1.00x |
-| envpool-batch | envpool | 13,330 | 379 | 0.92x |
-| gymnasium-async | gymnasium | 8,848 | 96 | 0.61x |
-| sb3-subproc | stable-baselines3 | 6,931 | 100 | 0.48x |
-| sb3-dummy | stable-baselines3 | 1,543 | 23 | 0.11x |
-| pufferlib-serial | pufferlib | 1,537 | 8 | 0.11x |
-| gymnasium-sync | gymnasium | 1,488 | 17 | 0.10x |
+Brax only supports the environments it ships, and EnvPool only supports its own registry, so those rows are blank where the backend cannot construct the environment.
 
-### ALE/Breakout-v5
+### Financial environments
 
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 19,035 | 29 | 1.00x |
-| envpool-batch | envpool | 16,985 | 52 | 0.89x |
-| gymnasium-async | gymnasium | 9,849 | 515 | 0.52x |
-| sb3-subproc | stable-baselines3 | 7,961 | 96 | 0.42x |
-| pufferlib-serial | pufferlib | 1,689 | 10 | 0.09x |
-| sb3-dummy | stable-baselines3 | 1,626 | 20 | 0.09x |
-| gymnasium-sync | gymnasium | 1,623 | 16 | 0.09x |
+| backend | finance/Stocks-v0 | finance/TradingEnv-v0 |
+| --- | --- | --- |
+| pufferlib-serial | 113,368 | 18,423 |
+| sb3-dummy | 101,539 | 13,756 |
+| gymnasium-sync | 95,843 | 14,543 |
+| pufferlib-multiproc | 83,221 | 24,907 |
+| gymnasium-async | 21,592 | 11,187 |
+| sb3-subproc | 17,935 | 12,558 |
 
-### Humanoid-v4
+On `finance/Stocks-v0` every process-based backend finishes behind a single process. On `finance/TradingEnv-v0` PufferLib's multiprocessing wins, but by 35 percent over its own serial backend, and Gymnasium's async vectorizer remains the slowest backend on the board.
 
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| envpool-batch | envpool | 13,922 | 2,022 | 1.00x |
-| pufferlib-multiproc | pufferlib | 11,609 | 88 | 0.83x |
-| gymnasium-async | gymnasium | 9,720 | 95 | 0.70x |
-| sb3-subproc | stable-baselines3 | 9,110 | 90 | 0.65x |
-| brax-jax | brax | 4,125 | 13 | 0.30x |
-| pufferlib-serial | pufferlib | 1,560 | 16 | 0.11x |
-| gymnasium-sync | gymnasium | 1,512 | 10 | 0.11x |
-| sb3-dummy | stable-baselines3 | 1,473 | 12 | 0.11x |
-
-### BipedalWalker-v3
-
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| envpool-batch | envpool | 52,244 | 313 | 1.00x |
-| pufferlib-multiproc | pufferlib | 22,721 | 239 | 0.43x |
-| gymnasium-async | gymnasium | 12,796 | 90 | 0.24x |
-| sb3-subproc | stable-baselines3 | 11,303 | 55 | 0.22x |
-| sb3-dummy | stable-baselines3 | 3,667 | 34 | 0.07x |
-| gymnasium-sync | gymnasium | 3,602 | 70 | 0.07x |
-| pufferlib-serial | pufferlib | 3,536 | 96 | 0.07x |
-
-### CartPole-v1
-
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 633,466 | 2,203 | 1.00x |
-| envpool-batch | envpool | 130,398 | 739 | 0.21x |
-| pufferlib-serial | pufferlib | 82,686 | 136 | 0.13x |
-| gymnasium-sync | gymnasium | 80,166 | 331 | 0.13x |
-| sb3-dummy | stable-baselines3 | 65,960 | 186 | 0.10x |
-| gymnasium-async | gymnasium | 28,079 | 107 | 0.04x |
-| sb3-subproc | stable-baselines3 | 19,398 | 86 | 0.03x |
-
-### Pendulum-v1
-
-| backend | family | steps/s | std | relative |
-| --- | --- | --- | --- | --- |
-| pufferlib-multiproc | pufferlib | 441,845 | 7,652 | 1.00x |
-| envpool-batch | envpool | 175,402 | 6,267 | 0.40x |
-| pufferlib-serial | pufferlib | 42,849 | 46 | 0.10x |
-| gymnasium-sync | gymnasium | 41,842 | 688 | 0.09x |
-| sb3-dummy | stable-baselines3 | 39,533 | 72 | 0.09x |
-| gymnasium-async | gymnasium | 21,454 | 609 | 0.05x |
-| sb3-subproc | stable-baselines3 | 17,045 | 736 | 0.04x |
-
-### Relative throughput
-
-| backend | Montezuma | Breakout | Humanoid | BipedalWalker | CartPole | Pendulum |
-| --- | --- | --- | --- | --- | --- | --- |
-| brax-jax | n/a | n/a | 0.30x | n/a | n/a | n/a |
-| envpool-batch | 0.92x | 0.89x | 1.00x | 1.00x | 0.21x | 0.40x |
-| gymnasium-async | 0.61x | 0.52x | 0.70x | 0.24x | 0.04x | 0.05x |
-| gymnasium-sync | 0.10x | 0.09x | 0.11x | 0.07x | 0.13x | 0.09x |
-| pufferlib-multiproc | 1.00x | 1.00x | 0.83x | 0.43x | 1.00x | 1.00x |
-| pufferlib-serial | 0.11x | 0.09x | 0.11x | 0.07x | 0.13x | 0.10x |
-| sb3-dummy | 0.11x | 0.09x | 0.11x | 0.07x | 0.10x | 0.09x |
-| sb3-subproc | 0.48x | 0.42x | 0.65x | 0.22x | 0.03x | 0.04x |
-
-Brax only supports the environments it ships, so its row is blank outside Humanoid.
+Both trading environments run on synthetic OHLCV generated from a seeded geometric random walk, so the run is reproducible offline. The cost of a step is identical to running on real bars; only the prices are fake.
 
 ## Scaling
 
@@ -130,26 +74,27 @@ Humanoid-v4, steps per second at increasing parallelism.
 
 | backend | 32 | 128 | 512 | 2048 |
 | --- | --- | --- | --- | --- |
-| brax-jax | 4,072 | 15,307 | 55,374 | 117,881 |
-| envpool-batch | 17,380 | 32,023 | 38,436 | 41,001 |
-| pufferlib-multiproc | 11,954 | 18,502 | 21,183 | 22,758 |
+| brax-jax | 4,137 | 14,849 | 55,769 | 121,854 |
+| envpool-batch | 17,467 | 32,030 | 52,171 | 53,749 |
+| pufferlib-multiproc | 12,089 | 18,678 | 32,810 | 31,415 |
 
-EnvPool and PufferLib both flatten out once they saturate the 24 available cores. Brax keeps climbing because it is not using cores at all; it is batching the entire environment into a single XLA computation on the GPU, so throughput grows with batch size until the device saturates. At 32 environments that batch is too small to fill an L4, which is why the GPU backend looks slow in the table above.
+EnvPool and PufferLib both flatten out once they saturate the 24 available cores. Brax keeps climbing because it is not using cores at all; it batches the entire environment into a single XLA computation on the GPU, so throughput grows with batch size until the device saturates. At 32 environments that batch is too small to fill an L4, which is why the GPU backend looks slow in the table above.
 
 ## Reading it
 
 The single-process backends from all three CPU families land within a few percent of each other on every environment. That is the expected result and a useful sanity check: with no parallelism they all call the same simulation code, and any large gap there would indicate a measurement problem rather than a real difference.
 
-The interesting spread is entirely in the parallel backends, and it tracks per-step cost. On CartPole, where a step is microseconds of arithmetic, PufferLib's process pool wins by 4.8x over EnvPool and 22x over SB3's subprocess pool. On BipedalWalker, where a step is real rigid-body physics, EnvPool's C++ batching wins by 2.3x over PufferLib. Cheap steps reward low dispatch overhead; expensive steps reward staying inside one process.
+The interesting spread is entirely in the parallel backends, and it does not follow a single rule. PufferLib's process pool beats its own serial backend by 8x on CartPole and loses to it on `finance/Stocks-v0`, despite both environments stepping in under fifteen microseconds. The crossover depends on what an environment sends back per step, not only on how fast it computes, so the only reliable answer is to measure the environment you actually use.
 
-None of this describes training throughput, which adds a policy forward pass and a backward pass on top. Environment stepping is the part these projects actually compete on.
+None of this describes training throughput, which adds a policy forward pass and a backward pass on top. Environment stepping is the part these projects compete on.
 
 ## Layout
 
 ```
 src/rl_throughput/
-  config.py           experiment config, env presets, scaling plan
-  envs.py             environment creators, ALE registration
+  config.py           experiment config, env presets, capability sets, scaling plan
+  envs.py             environment creators, ALE registration, finance dispatch
+  finance.py          synthetic OHLCV and the two trading environments
   backends/
     registry.py       backend record and capability declaration
     builders.py       one builder per backend, plus the registry
@@ -158,6 +103,7 @@ src/rl_throughput/
   stats.py            summary statistics and relative throughput
   report.py           markdown tables and the full document
   cli.py              argument parsing, orchestration, output files
+docs/blog/            write-up
 modal_app.py          Modal image, remote entrypoints, fan-out
 tests/                unit tests for config, sampling, stats, reporting
 results/              committed output of the last full run
@@ -175,12 +121,12 @@ modal run modal_app.py
 Locally, without Modal:
 
 ```bash
-rl-throughput --envs montezuma humanoid --num-envs 32
+rl-throughput --envs montezuma humanoid stock-trading --num-envs 32
 ```
 
 Outputs land in `results/` as `summary.md`, `results.json` and `results.csv`.
 
-Presets: `montezuma`, `breakout`, `humanoid`, `bipedal`, `cartpole`, `pendulum`. Any Gymnasium environment id also works.
+Presets: `montezuma`, `breakout`, `humanoid`, `bipedal`, `cartpole`, `pendulum`, `stock-trading`, `portfolio`. Any Gymnasium environment id also works.
 
 ## License
 
